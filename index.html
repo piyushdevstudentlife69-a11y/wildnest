@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WildNest Makhana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: #f7f4ec;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #ffffffc2;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    header img {
+      height: 60px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(135deg, #e9e2d0, #f9f5ef);
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #2f4f2f;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .countdown {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #d9534f;
+      margin-top: 0.5rem;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 3rem 1rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      max-width: 300px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      margin-top: 0.8rem;
+      font-size: 1.2rem;
+      color: #2f4f2f;
+    }
+
+    .cta {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .cta button {
+      background-color: #2f4f2f;
+      color: #fff;
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .cta button:hover {
+      background-color: #3f613f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #e9e2d0;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .products {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="image-16.png" alt="WildNest Logo">
+  </header>
+
+  <section class="hero">
+    <h1>WildNest Roasted Makhana Pops</h1>
+    <p>Healthy • Tasty • Gluten Free • Protein Rich</p>
+    <p>🌿 Launch Offer Ends In:</p>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <section class="products">
+    <div class="product-card">
+      <img src="image-16.png" alt="Peri Peri Makhana">
+      <h3>Peri Peri</h3>
+    </div>
+
+    <div class="product-card">
+      <img src="image-16.png" alt="Himalayan Salt & Pepper Makhana">
+      <h3>Himalayan Salt & Pepper</h3>
+    </div>
+  </section>
+
+  <div class="cta">
+    <button>Shop Now</button>
+  </div>
+
+  <footer>
+    © 2025 WildNest. Crafted by Nature, Only for You.
+  </footer>
+
+  <script>
+    // Countdown Timer till Tomorrow Midnight
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(0, 0, 0, 0);
+
+    const countdownElement = document.getElementById('countdown');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = tomorrow - now;
+
+      if (diff <= 0) {
+        countdownElement.innerHTML = "Offer Ended!";
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
+
